@@ -194,11 +194,72 @@ The complex conjugate has some important properties to remember.
 \end{align}
 \end{subequations}
 
-\subsection{Phaser}
-Rewriting equation \ref{eq:euler}, we get a phasor equation.
+\subsection{Phasers}
+Rewriting equation \ref{eq:euler}, we get a phasor equation
 \begin{equation}
     e^{j \omega t} = cos(\omega t) + j sin(\omega t)
 \end{equation}
+where $\omega$ is angular frequency in rads/sec.
 
+Displacement in the x and y direction.
+\begin{subequations}
+\begin{align}
+    x(t) = cos(\omega t) \\
+    y(t) = sin(\omega t)
+\end{align}
+\end{subequations}
+
+\noindent \underline{Envelope}: the envelope of an oscillating signal is a smooth curve outlining its extremes.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{signal-envelopes.png}
+    \caption{signal envelopes}
+    \label{fig:signal-envelopes}
+\end{figure}
+
+% ============= chapter 2 =============
+\section{Strings, Pipes, the Wave Equations}
+
+\subsection{Partial Differential Equations}
+Suppose we have a function 
+\begin{equation}
+    y(x,t) = e^{\alpha t} sin(\omega x)
+    \label{eq:example-eq}
+\end{equation}
+and the equations is in terms of x-axis displacement and time.
+Now if we take the \textbf{partial derivates} of $y(x,t)$ in terms of ``x'' and ``t'', we have the \textbf{wave equations}.
+
+Using equation \ref{eq:example-eq}, we find the wave equations via partial derivatives
+\begin{subequations}
+\begin{align}
+    \frac{\partial y(x,t)}{\partial x} &= \omega e^{\alpha t} cos(\omega x) \\
+    \frac{\partial y(x,t)}{\partial t} &= \alpha e^{\alpha t} sin(\omega x)
+\end{align}
+\end{subequations}
+
+\subsection{The Wave Equation}
+The wave equation takes the concepts of partial derivatives
+\begin{equation}
+    \frac{\partial^{2} y}{\partial t^{2}} = c^{2} \frac{\partial^{2} y}{\partial x^{2}} 
+    \label{eq:wave-eq}
+\end{equation}
+where ``\textbf{c}'' represents the propagation speed (velocity) of the wave through a given medium
+
+\subsection{Fourier Series}
+Lets come back to a vibrating finite string.
+\begin{equation}
+    y(x, t) = \sum_{k=1}^{\infty} c_k e^{j k \omega_0 t} sin(k \pi x / L)
+    \label{eq:fourier-eq}
+\end{equation}
+
+\begin{equation}
+    y(x, 0) = \sum_{k=1}^{\infty} c_k sin(k \pi x / L)
+\end{equation}
+where L is the length interval.
+
+Fourier in terms of time,
+\begin{equation}
+    f(t) = \sum_{k=1}^{\infty} c_k sin(k \pi x / T)
+\end{equation}
+T is the time interval.
 \end{document}
-
