@@ -1,0 +1,76 @@
+\documentclass[twocolumn, 11pt]{article}
+
+% references to other parts of the paper if clicked
+\usepackage{hyperref} 
+
+% putting code in paper
+\usepackage{listings} 
+\renewcommand\lstlistingname{Source Code}
+\renewcommand\lstlistlistingname{Source Code}
+
+% code color style
+\usepackage{xcolor}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{dred}{rgb}{0.545,0,0}
+\definecolor{dblue}{rgb}{0,0,0.545}
+\definecolor{lgrey}{rgb}{0.9,0.9,0.9}
+\definecolor{gray}{rgb}{0.4,0.4,0.4}
+\definecolor{darkblue}{rgb}{0.0,0.0,0.6}
+\lstset{ 
+    backgroundcolor=\color{lgrey},  
+    basicstyle=\footnotesize \ttfamily \color{black} \bfseries,   
+    breakatwhitespace=false,       
+    breaklines=true,               
+    captionpos=b,                   
+    commentstyle=\color{dkgreen},   
+    deletekeywords={...},          
+    escapeinside={\%*}{*)},                  
+    frame=single,                  
+    keywordstyle=\color{purple},  
+    morekeywords={BRIEFDescriptorConfig,string,TiXmlNode,DetectorDescriptorConfigContainer,istringstream,cerr,exit}, 
+    identifierstyle=\color{black},
+    stringstyle=\color{blue},      
+    language=C++,                
+    numbers=right,                 
+    numbersep=5pt,                  
+    numberstyle=\tiny\color{black}, 
+    rulecolor=\color{black},        
+    showspaces=false,               
+    showstringspaces=false,        
+    showtabs=false,                
+    stepnumber=1,                   
+    tabsize=5,                     
+    title=\lstname,                 
+}
+
+% for piece-wise functions
+\usepackage{amsmath}
+
+% decreasing the left and right margins
+\usepackage{blindtext}
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    total={170mm,260mm},
+    left=15mm,
+    right=15mm,
+    top=20mm,
+}
+
+\usepackage{graphicx} % can add images to paper
+\usepackage{float} 
+\usepackage{adjustbox} % adjusting pictures
+\graphicspath{ {pictures/} }
+
+% ============= Title =============
+\title{Digital Signal Processing (DSP)}
+\author{Kiel Cruey}
+\date{}
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+% ============= topics =============
+
+\end{document}
