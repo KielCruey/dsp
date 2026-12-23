@@ -63,7 +63,7 @@
 \graphicspath{ {pictures/} }
 
 % ============= Title =============
-\title{Digital Signal Processing (DSP)}
+\title{A Digital Signal Processing Primer}
 \author{Kiel Cruey}
 \date{}
 
@@ -71,6 +71,134 @@
 \maketitle
 
 \tableofcontents
-% ============= topics =============
+
+% ============= chapter 1 =============
+\section{Tuning Forks, Phasors}
+DSP technology makes it possible to preserve what we have perfectly.
+
+\subsection{Simplest Vibrations}
+We all know about 
+\begin{equation}
+    F = ma
+\end{equation}
+from physic class, where ``F" is force, ``m" is mass, and ``a" is acceleration.
+
+Now if you hit a tuning fork, the equations change a little bit to 
+\begin{equation}
+    F = ma = -kx
+    \label{eq:fma}
+\end{equation}
+where ``k" is a proportionally constant and ``x" is displacement.
+
+If we manipulate equation \ref{eq:fma}, we get:
+\begin{equation}
+    a = -kx/m \Rightarrow \frac{d^{2}x}{dx^{2}} = \frac{-k}{m} x
+\end{equation}
+where acceleration is the double derivative of position.
+
+We know that a sine functions is a perfect representation of a phasor, and if we use that in terms of time.
+\begin{equation}
+    sin(\omega t) = x(t)
+    \label{eq:basic-wave}
+\end{equation}
+with $\omega$ \textbf{angular frequency} in radians per second (rad/s) and
+\begin{equation}
+    \omega = \sqrt{k/m}
+\end{equation}
+
+Now if we consider the wave equation to have an angular offset or a phase constant ($\phi$), we have to change equation \ref{eq:basic-wave} 
+\begin{equation}
+    sin(\omega t + \phi) = x(t)
+\end{equation}
+
+\subsection{Adding Sinusoids}
+When adding two sinusoids with the same frequency, we get a sinusoid with the same frequency with a \textbf{potential} changes in amplitude and phase. 
+
+\subsubsection{Trigonometry Identities}
+Useful equations:
+\begin{subequations}
+\begin{align}
+    cos(\omega + \phi) &= cos(\omega)cos(\phi)-sin(\omega)sin(\phi) \\
+    sin(\omega + \phi) &= sin(\omega)cos(\phi)-cos(\omega)sin(\phi)
+\end{align}
+\end{subequations}
+
+\subsection{Complex Numbers}
+A good way to represent phasors is via complex numbers.
+Just like standard cartesian coordinates, there's real and imaginary parts.
+In the following equation:
+\begin{equation}
+    z = x + jy
+    \label{eq:complex-coordinates}
+\end{equation}
+x is the real part and y is the imaginary part in cartesian coordinates.
+
+Now Euler's equation as follows
+\begin{equation}
+    e^{j\theta} = cos(\theta) + j sin(\theta)
+    \label{eq:euler}
+\end{equation}
+describes the phasors, where cosine is the real part and sine is the imaginary part.
+Equation \ref{eq:euler} expresses a vector in polar space.
+
+If we translate cartesian coordinate to polar and vice versa, we have the following:
+\begin{subequations}
+\begin{align}
+    R &= \lvert z \rvert = \sqrt{x^{2} + y^{2}} \\
+    \theta &= ARG(z) = arctan(y/x) \\
+    x &= R \cdot cos(\theta) \\
+    y &= R \cdot sin(\theta)
+\end{align}
+\end{subequations}
+
+A properity of Euler's formula:
+\begin{subequations}
+\begin{align}
+    E(\theta) &= cos(\theta) + j sin(\theta) \\
+    \frac{dE(\theta)}{d\theta} &= -sin(\theta) + j cos(\theta) \\
+    \frac{dE(\theta)}{d\theta} &= jE(\theta) \label{eq:euler-properity}
+\end{align}
+\end{subequations}
+Euler's equation give us a beautiful property that taking the derivative is just multiplying it my ``j" via equation \ref{eq:euler-properity}
+
+Additionally, we can say that:
+\begin{equation}
+    z = R e^{j \theta}
+\end{equation}
+which ``z" from equation \ref{eq:complex-coordinates} is from cartesian complex coordinates and $R e^{j \theta}$ is polar coordinates.
+This equations helps with translating from different coordinate systems.
+
+\subsection{Multiplying Phasers}
+When you multiply phasors, you multiply the amplitudes and add the angles 
+\begin{equation}
+    R_A \angle\theta_A \cdot  R_B \angle\theta_B = R_A \cdot R_B \angle (\theta_A + \theta_B) \\
+\end{equation}
+or through euler's equations
+\begin{equation}
+    z_1 \cdot z_2 = R_1e^{j\theta_A} \cdot R_2e^{j\theta_B} = R_1 \cdot R_2 e^{j(\theta_A + \theta_B)}
+\end{equation}
+
+\subsubsection{Complex Conjugate}
+The definition is defined as
+\begin{equation}
+    z^{*} = Re^{-j\theta}
+\end{equation}
+
+
+The complex conjugate has some important properties to remember.
+\begin{subequations}
+\begin{align}
+    z + z^{*} &= 2x = 2 Real\{z\} \\
+    z - z^{*} &= 2y = 2 j Imag\{z\} \\
+    z \cdot z^{*} &= Re^{j\theta} \cdot Re^{-j\theta} = R^{2} = \lvert z \rvert ^{2}
+\end{align}
+\end{subequations}
+
+\subsection{Phaser}
+Rewriting equation \ref{eq:euler}, we get a phasor equation.
+\begin{equation}
+    e^{j \omega t} = cos(\omega t) + j sin(\omega t)
+\end{equation}
 
 \end{document}
+
